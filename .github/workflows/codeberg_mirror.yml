@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   codeberg:
-    if: "github.repository == 'keiyoushi/extensions-source'"
+    if: "github.repository == 'never-runs/kalonjemes2220'"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
