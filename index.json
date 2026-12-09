@@ -1,12 +1,8 @@
 {
-  "name": "Keiyoushi",
-  "badgeLabel": "KEI",
-  "signingKey": "9add655a78e96c4ec7a53ef89dccb557cb5d767489fac5e785d671a5a75d4da2",
-  "contact": {
-    "website": "https://keiyoushi.github.io",
-    "discord": "https://discord.gg/3FbCpdKbdY"
-  },
-  "iconUrl": "https://keiyoushi.github.io/android-chrome-192x192.png",
+  "name": "kalonjemes",
+  "badgeLabel": "KAL",
+  "signingKey": "f4a09819b51da65b20b8e7522e7865281f1b76abe958cdb255fea5deeec4e80e",
+  "iconUrl": "https://cdn.jsdelivr.net/gh/kalonjemes2220/extensions@main/core/src/main/res/mipmap-xhdpi/ic_launcher.png",
   "extensionList": {
     "extensions": [
       {
