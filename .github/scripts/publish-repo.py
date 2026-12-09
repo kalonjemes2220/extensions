@@ -170,17 +170,12 @@ final_extensions.extend(ext for ext, _, _, _ in new_extensions)
 final_extensions.sort(key=lambda ext: ext.packageName)
 
 index = index_pb2.Index(
-    name="Keiyoushi",
-    badgeLabel="KEI",
-    signingKey="9add655a78e96c4ec7a53ef89dccb557cb5d767489fac5e785d671a5a75d4da2",
-    contact=index_pb2.Contact(
-        website="https://keiyoushi.github.io",
-        discord="https://discord.gg/3FbCpdKbdY",
-    ),
+    name="kalonjemes",          # যেমন "Kalonjemes"
+    badgeLabel="KAL",                  # ২-৩ অক্ষরের ব্যাজ
+    signingKey="f4a09819b51da65b20b8e7522e7865281f1b76abe958cdb255fea5deeec4e80e",
     extensionList=index_pb2.ExtensionList(extensions=final_extensions),
-    iconUrl="https://keiyoushi.github.io/android-chrome-192x192.png",
+    iconUrl="https://cdn.jsdelivr.net/gh/kalonjemes2220/extensions@main/core/src/main/res/mipmap-xhdpi/ic_launcher.png",
 )
-
 with REPO_DIR.joinpath("index.json").open("w", encoding="utf-8") as f:
     f.write(
         json_format.MessageToJson(
