@@ -13181,13 +13181,13 @@
         "name": "Comix",
         "packageName": "eu.kanade.tachiyomi.extension.en.comix",
         "resources": {
-          "apkUrl": "https://github.com/kalonjemes2220/extensions/releases/download/a1a0dfb/tachiyomi-en.comix-v1.6.69.apk",
+          "apkUrl": "https://github.com/kalonjemes2220/extensions/releases/download/1cae39c/tachiyomi-en.comix-v1.6.70.apk",
           "iconUrl": "https://cdn.jsdelivr.net/gh/kalonjemes2220/extensions@main/src/en/comix/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/kalonjemes2220/extensions/releases/download/a1a0dfb/tachiyomi-en.comix-v1.6.69.jar"
+          "jarUrl": "https://github.com/kalonjemes2220/extensions/releases/download/1cae39c/tachiyomi-en.comix-v1.6.70.jar"
         },
         "extensionLib": "1.6",
-        "versionCode": "106069",
-        "versionName": "1.6.69",
+        "versionCode": "106070",
+        "versionName": "1.6.70",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
