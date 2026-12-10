@@ -2,6 +2,9 @@
   "name": "kalonjemes",
   "badgeLabel": "KAL",
   "signingKey": "f4a09819b51da65b20b8e7522e7865281f1b76abe958cdb255fea5deeec4e80e",
+  "contact": {
+    "website": "https://github.com/kalonjemes2220/extensions"
+  },
   "iconUrl": "https://cdn.jsdelivr.net/gh/kalonjemes2220/extensions@main/core/src/main/res/mipmap-xhdpi/ic_launcher.png",
   "extensionList": {
     "extensions": [
@@ -13178,9 +13181,9 @@
         "name": "Comix",
         "packageName": "eu.kanade.tachiyomi.extension.en.comix",
         "resources": {
-          "apkUrl": "https://github.com/kalonjemes2220/extensions/releases/download/b4fc11e/tachiyomi-en.comix-v1.6.69.apk",
+          "apkUrl": "https://github.com/kalonjemes2220/extensions/releases/download/a1a0dfb/tachiyomi-en.comix-v1.6.69.apk",
           "iconUrl": "https://cdn.jsdelivr.net/gh/kalonjemes2220/extensions@main/src/en/comix/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/kalonjemes2220/extensions/releases/download/b4fc11e/tachiyomi-en.comix-v1.6.69.jar"
+          "jarUrl": "https://github.com/kalonjemes2220/extensions/releases/download/a1a0dfb/tachiyomi-en.comix-v1.6.69.jar"
         },
         "extensionLib": "1.6",
         "versionCode": "106069",
