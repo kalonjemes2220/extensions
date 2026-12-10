@@ -575,7 +575,7 @@ abstract class Comix :
 
         private const val ENCRYPTED_BODY_VERSION = "2"
 
-        private val SITE_HOSTS = setOf("comix.to", "comix.ws")
+        private val SITE_HOSTS = setOf("comix.li", "comix.st", "comix.ws")
         private const val CAPTCHA_REQUIRED = "captcha_required"
         private val KEY_REFUSALS = setOf("key_retired", "invalid_token")
 
