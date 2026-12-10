@@ -16,7 +16,10 @@ class Filters(
     interface PreferenceFilter : UriFilter
 
     interface QueryAwareFilter : UriFilter {
-        fun addToUri(builder: HttpUrl.Builder, query: String)
+        fun addToUri(
+            builder: HttpUrl.Builder,
+            query: String,
+        )
     }
 
     interface RequiresTermSelection : UriFilter
@@ -32,13 +35,14 @@ class Filters(
 
         private const val OLDEST_YEAR = 1928
 
-        private val CONTENT_RATING_OPTIONS = arrayOf(
-            "Show all" to "",
-            "Safe only" to "safe",
-            "Up to Suggestive" to "suggestive",
-            "Up to Erotica" to "erotica",
-            "Up to Pornographic" to "pornographic",
-        )
+        private val CONTENT_RATING_OPTIONS =
+            arrayOf(
+                "Show all" to "",
+                "Safe only" to "safe",
+                "Up to Suggestive" to "suggestive",
+                "Up to Erotica" to "erotica",
+                "Up to Pornographic" to "pornographic",
+            )
 
         private fun getYearsArray(forFromFilter: Boolean): Array<Pair<String, String>> {
             val newest = currentYear + 1
@@ -151,10 +155,10 @@ class Filters(
         private val vals: Array<Pair<String, String>>,
         defaultValue: String? = null,
     ) : Filter.Select<String>(
-        name,
-        vals.map { it.first }.toTypedArray(),
-        vals.indexOfFirst { it.second == defaultValue }.takeIf { it != -1 } ?: 0,
-    ),
+            name,
+            vals.map { it.first }.toTypedArray(),
+            vals.indexOfFirst { it.second == defaultValue }.takeIf { it != -1 } ?: 0,
+        ),
         UriFilter {
         override fun addToUri(builder: HttpUrl.Builder) {
             vals[state].second.takeIf { it.isNotEmpty() }?.let {
@@ -163,7 +167,10 @@ class Filters(
         }
     }
 
-    private open class UriMultiSelectOption(name: String, val value: String) : Filter.CheckBox(name)
+    private open class UriMultiSelectOption(
+        name: String,
+        val value: String,
+    ) : Filter.CheckBox(name)
 
     private open class UriMultiSelectFilter(
         name: String,
@@ -172,11 +179,11 @@ class Filters(
         private val selectedValues: Set<String> = emptySet(),
         private val onlyIfSome: Boolean = false,
     ) : Filter.Group<UriMultiSelectOption>(
-        name,
-        vals.map { (name, value) ->
-            UriMultiSelectOption(name, value).apply { state = value in selectedValues }
-        },
-    ),
+            name,
+            vals.map { (name, value) ->
+                UriMultiSelectOption(name, value).apply { state = value in selectedValues }
+            },
+        ),
         UriFilter {
         override fun addToUri(builder: HttpUrl.Builder) {
             val checked = state.filter { it.state }
@@ -188,15 +195,21 @@ class Filters(
         }
     }
 
-    private open class UriTriSelectOption(name: String, val value: String) : Filter.TriState(name)
+    private open class UriTriSelectOption(
+        name: String,
+        val value: String,
+    ) : Filter.TriState(name)
 
-    private class DemographicFilter(demographics: Array<Pair<String, String>>) :
-        Filter.Group<UriTriSelectOption>("Demographic", demographics.map { (name, value) -> UriTriSelectOption(name, value) }),
+    private class DemographicFilter(
+        demographics: Array<Pair<String, String>>,
+    ) : Filter.Group<UriTriSelectOption>("Demographic", demographics.map { (name, value) -> UriTriSelectOption(name, value) }),
         UriFilter {
         override fun addToUri(builder: HttpUrl.Builder) {
-            state.filter { it.state == TriState.STATE_INCLUDE }
+            state
+                .filter { it.state == TriState.STATE_INCLUDE }
                 .forEach { builder.addQueryParameter("demographics[]", it.value) }
-            state.filter { it.state == TriState.STATE_EXCLUDE }
+            state
+                .filter { it.state == TriState.STATE_EXCLUDE }
                 .forEach { builder.addQueryParameter("genres_ex[]", it.value) }
         }
     }
@@ -215,22 +228,24 @@ class Filters(
         options: Array<Pair<String, String>>,
         excludedValues: Set<String> = emptySet(),
     ) : Filter.Group<UriTriSelectOption>(
-        title,
-        options.map { (name, value) ->
-            UriTriSelectOption(name, value).apply {
-                if (value in excludedValues) state = TriState.STATE_EXCLUDE
-            }
-        },
-    ),
+            title,
+            options.map { (name, value) ->
+                UriTriSelectOption(name, value).apply {
+                    if (value in excludedValues) state = TriState.STATE_EXCLUDE
+                }
+            },
+        ),
         UriFilter,
         TermFilter {
         override val hasSelection
             get() = state.any { it.state != TriState.STATE_IGNORE }
 
         override fun addToUri(builder: HttpUrl.Builder) {
-            state.filter { it.state == TriState.STATE_INCLUDE }
+            state
+                .filter { it.state == TriState.STATE_INCLUDE }
                 .forEach { builder.addQueryParameter("genres_in[]", it.value) }
-            state.filter { it.state == TriState.STATE_EXCLUDE }
+            state
+                .filter { it.state == TriState.STATE_EXCLUDE }
                 .forEach { builder.addQueryParameter("genres_ex[]", it.value) }
         }
     }
@@ -241,7 +256,9 @@ class Filters(
     ) : TermGroupFilter("Genres", genres, blockedGenres),
         PreferenceFilter
 
-    private class FormatFilter(formats: Array<Pair<String, String>>) : TermGroupFilter("Formats", formats)
+    private class FormatFilter(
+        formats: Array<Pair<String, String>>,
+    ) : TermGroupFilter("Formats", formats)
 
     class TagsFilter : Filter.Text("Tags")
 
@@ -293,8 +310,9 @@ class Filters(
         ),
         RequiresTermSelection
 
-    private class ContentRatingFilter(defaultValue: String) :
-        UriPartFilter(
+    private class ContentRatingFilter(
+        defaultValue: String,
+    ) : UriPartFilter(
             "Content rating",
             "content_rating",
             CONTENT_RATING_OPTIONS,
@@ -302,27 +320,34 @@ class Filters(
         ),
         PreferenceFilter {
         override fun addToUri(builder: HttpUrl.Builder) {
-            val ratings = getContentRatingsUpTo(CONTENT_RATING_OPTIONS[state].second)
-                .ifEmpty { getContentRatingsUpTo("pornographic") }
+            val ratings =
+                getContentRatingsUpTo(CONTENT_RATING_OPTIONS[state].second)
+                    .ifEmpty { getContentRatingsUpTo("pornographic") }
             ratings.forEach { builder.addQueryParameter("content_rating[]", it) }
         }
     }
 
-    private class ChapterLengthFilter(name: String, private val param: String) :
-        Filter.Text(name),
+    private class ChapterLengthFilter(
+        name: String,
+        private val param: String,
+    ) : Filter.Text(name),
         UriFilter {
         override fun addToUri(builder: HttpUrl.Builder) {
             if (state.isNotEmpty()) {
-                val value = state.toIntOrNull()?.takeIf { it > 0 }
-                    ?: throw IllegalArgumentException(
-                        "$name must be a positive integer greater than 0",
-                    )
+                val value =
+                    state.toIntOrNull()?.takeIf { it > 0 }
+                        ?: throw IllegalArgumentException(
+                            "$name must be a positive integer greater than 0",
+                        )
                 builder.addQueryParameter(param, value.toString())
             }
         }
     }
 
-    private class Sortable(val title: String, val value: String) {
+    private class Sortable(
+        val title: String,
+        val value: String,
+    ) {
         override fun toString(): String = title
     }
 
@@ -340,8 +365,9 @@ class Filters(
         Sortable("Most followed", "follows_total"),
     )
 
-    private class SortFilter(private val sortables: Array<Sortable>) :
-        Filter.Sort(
+    private class SortFilter(
+        private val sortables: Array<Sortable>,
+    ) : Filter.Sort(
             "Sort By",
             sortables.map(Sortable::title).toTypedArray(),
             Selection(0, false),
@@ -351,14 +377,18 @@ class Filters(
             addToUri(builder, "")
         }
 
-        override fun addToUri(builder: HttpUrl.Builder, query: String) {
+        override fun addToUri(
+            builder: HttpUrl.Builder,
+            query: String,
+        ) {
             if (state != null) {
                 val selected = sortables[state!!.index].value
-                val order = if (selected == "relevance" && query.isBlank()) {
-                    "chapter_updated_at"
-                } else {
-                    selected
-                }
+                val order =
+                    if (selected == "relevance" && query.isBlank()) {
+                        "chapter_updated_at"
+                    } else {
+                        selected
+                    }
                 val value = if (state!!.ascending) "asc" else "desc"
 
                 builder.addQueryParameter("order[$order]", value)

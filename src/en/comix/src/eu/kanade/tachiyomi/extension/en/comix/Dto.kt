@@ -30,7 +30,10 @@ class TagSearchResponse(
 )
 
 @Serializable
-class TagSearchHit(val id: Int, val label: String)
+class TagSearchHit(
+    val id: Int,
+    val label: String,
+)
 
 @Serializable
 class Manga(
@@ -71,19 +74,22 @@ class Manga(
 
         author = authors?.joinToString { it.title }
         artist = artists?.joinToString { it.title }
-        description = MarkdownDescription.Builder().apply {
-            rating(ratedAvg.takeIf { it > 0 })
-            markdown(synopsis)
-            altTitles(altTitles)
-            field("Year", year?.takeIf { it > 0 }?.toString())
-            field("Language", originalLanguage?.uppercase())
-            field("Publisher", publishers?.joinToString { it.title }?.ifEmpty { null })
-            field("Content rating", contentRating.replaceFirstChar(Char::uppercase))
-            field("Rank", rank.takeIf { it > 0 }?.let { "#$it" })
-            field("Rated by", ratedCount.takeIf { it > 0 }?.toString())
-            field("Followed by", followsTotal.takeIf { it > 0 }?.toString())
-            links(getTrackerLinks(), label = "Trackers")
-        }.build()
+        description =
+            MarkdownDescription
+                .Builder()
+                .apply {
+                    rating(ratedAvg.takeIf { it > 0 })
+                    markdown(synopsis)
+                    altTitles(altTitles)
+                    field("Year", year?.takeIf { it > 0 }?.toString())
+                    field("Language", originalLanguage?.uppercase())
+                    field("Publisher", publishers?.joinToString { it.title }?.ifEmpty { null })
+                    field("Content rating", contentRating.replaceFirstChar(Char::uppercase))
+                    field("Rank", rank.takeIf { it > 0 }?.let { "#$it" })
+                    field("Rated by", ratedCount.takeIf { it > 0 }?.toString())
+                    field("Followed by", followsTotal.takeIf { it > 0 }?.toString())
+                    links(getTrackerLinks(), label = "Trackers")
+                }.build()
         initialized = true
         status = parseStatus()
         thumbnail_url = this@Manga.poster?.from(baseUrl)
@@ -107,16 +113,19 @@ class Manga(
 
     private fun getTrackerLinks(): List<Pair<String, String?>> {
         val linkMap = links ?: return emptyList()
-        val siteNames = mapOf(
-            "al" to "AniList",
-            "mal" to "MyAnimeList",
-            "mu" to "MangaUpdates",
-            "md" to "MangaDex",
-            "mb" to "MangaBaka",
-        )
+        val siteNames =
+            mapOf(
+                "al" to "AniList",
+                "mal" to "MyAnimeList",
+                "mu" to "MangaUpdates",
+                "md" to "MangaDex",
+                "mb" to "MangaBaka",
+            )
         val known = siteNames.map { (key, name) -> name to linkMap[key] }
-        val unknown = linkMap.filterKeys { it !in siteNames }
-            .map { (key, url) -> key.uppercase() to url?.takeIf { it.startsWith("http") } }
+        val unknown =
+            linkMap
+                .filterKeys { it !in siteNames }
+                .map { (key, url) -> key.uppercase() to url?.takeIf { it.startsWith("http") } }
         return known + unknown
     }
 
@@ -136,7 +145,9 @@ class Manga(
 }
 
 @Serializable
-class ApiResponse<T>(val result: T)
+class ApiResponse<T>(
+    val result: T,
+)
 
 @Serializable
 class Meta(
@@ -163,7 +174,9 @@ class ApiRefusal(
 )
 
 @Serializable
-class EncryptedBody(val e: String)
+class EncryptedBody(
+    val e: String,
+)
 
 @Serializable
 class Chapter(
@@ -186,18 +199,20 @@ class Chapter(
 
     fun toSChapter() = SChapter.create().apply {
         url = this@Chapter.url.removePrefix("/")
-        memo = buildJsonObject {
-            put(CHAPTER_ID_MEMO, id)
-            put(CHAPTER_VOTES_MEMO, votes)
-            put(CHAPTER_OFFICIAL_MEMO, isOfficial)
-            group?.id?.let { put(CHAPTER_GROUP_ID_MEMO, it) }
-        }
-        name = buildString {
-            if (volume > 0) append("Vol. $volume ")
-            append("Chapter ")
-            append(this@Chapter.number.toString().removeSuffix(".0"))
-            this@Chapter.name?.takeUnless { it.isEmpty() }?.let { append(": $it") }
-        }
+        memo =
+            buildJsonObject {
+                put(CHAPTER_ID_MEMO, id)
+                put(CHAPTER_VOTES_MEMO, votes)
+                put(CHAPTER_OFFICIAL_MEMO, isOfficial)
+                group?.id?.let { put(CHAPTER_GROUP_ID_MEMO, it) }
+            }
+        name =
+            buildString {
+                if (volume > 0) append("Vol. $volume ")
+                append("Chapter ")
+                append(this@Chapter.number.toString().removeSuffix(".0"))
+                this@Chapter.name?.takeUnless { it.isEmpty() }?.let { append(": $it") }
+            }
         date_upload = parseRelativeDate(this@Chapter.createdAtFormatted)
         chapter_number = this@Chapter.number.toFloat()
         scanlator = group?.name ?: creator?.name ?: if (isOfficial) "Official" else "Unknown"
@@ -205,7 +220,9 @@ class Chapter(
 }
 
 @Serializable
-class ChapterPagesResult(val pages: ChapterPages)
+class ChapterPagesResult(
+    val pages: ChapterPages,
+)
 
 @Serializable
 class ChapterPages(
@@ -214,7 +231,10 @@ class ChapterPages(
     private val alt2: JsonPrimitive? = null,
     @SerialName("alt_node") private val altNode: JsonPrimitive? = null,
 ) {
-    fun altHosts(host: String, index: Int): List<String> {
+    fun altHosts(
+        host: String,
+        index: Int,
+    ): List<String> {
         val label = host.substringBefore('.')
         val domain = host.substringAfter('.')
         val domains = listOfNotNull(domain, alt.getOrNull(index % alt.size.coerceAtLeast(1)), alt2?.content).distinct()
@@ -223,10 +243,13 @@ class ChapterPages(
     }
 
     @Serializable
-    class PageDto(val url: String)
+    class PageDto(
+        val url: String,
+    )
 }
 
-private val DATE_REGEX = Regex("""^(\d+)\s*(s|m|h|d|w|mo|mos|y|yr|yrs|min|mins|sec|secs|hr|hrs|day|days|week|weeks|month|months|year|years)$""")
+private val DATE_REGEX =
+    Regex("""^(\d+)\s*(s|m|h|d|w|mo|mos|y|yr|yrs|min|mins|sec|secs|hr|hrs|day|days|week|weeks|month|months|year|years)$""")
 
 fun parseRelativeDate(dateStr: String): Long {
     if (dateStr.isEmpty()) return 0L
@@ -255,4 +278,6 @@ class WafVerifyRequest(
 )
 
 @Serializable
-class WafVerifyResponse(val success: Boolean)
+class WafVerifyResponse(
+    val success: Boolean,
+)

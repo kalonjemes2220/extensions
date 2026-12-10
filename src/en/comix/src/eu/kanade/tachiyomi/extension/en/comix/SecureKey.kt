@@ -6,18 +6,21 @@ import keiyoushi.utils.runWebView
 import kotlin.time.Duration.Companion.seconds
 
 object SecureKey {
-
-    suspend fun read(baseUrl: String, source: String): SiteKey? {
-        val result = try {
-            runWebView<String>(timeout = READ_TIMEOUT) {
-                poll {
-                    evaluateJs(FIND_KEY) { value -> value.parseAs<String?>()?.let(::resolve) }
+    suspend fun read(
+        baseUrl: String,
+        source: String,
+    ): SiteKey? {
+        val result =
+            try {
+                runWebView<String>(timeout = READ_TIMEOUT) {
+                    poll {
+                        evaluateJs(FIND_KEY) { value -> value.parseAs<String?>()?.let(::resolve) }
+                    }
+                    loadData(baseUrl, "<script type=\"module\">$source</script>")
                 }
-                loadData(baseUrl, "<script type=\"module\">$source</script>")
+            } catch (_: WebViewTimeoutException) {
+                return null
             }
-        } catch (_: WebViewTimeoutException) {
-            return null
-        }
         val parts = result.split(',')
         return SiteKey.of(parts.first(), parts.drop(1).map { it.toInt().toByte() }.toByteArray())
     }
