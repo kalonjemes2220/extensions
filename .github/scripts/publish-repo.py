@@ -170,9 +170,12 @@ final_extensions.extend(ext for ext, _, _, _ in new_extensions)
 final_extensions.sort(key=lambda ext: ext.packageName)
 
 index = index_pb2.Index(
-    name="kalonjemes",          # যেমন "Kalonjemes"
-    badgeLabel="KAL",                  # ২-৩ অক্ষরের ব্যাজ
+    name="kalonjemes",
+    badgeLabel="KAL",
     signingKey="f4a09819b51da65b20b8e7522e7865281f1b76abe958cdb255fea5deeec4e80e",
+    contact=index_pb2.Contact(
+        website="https://github.com/kalonjemes2220/extensions",
+    ),
     extensionList=index_pb2.ExtensionList(extensions=final_extensions),
     iconUrl="https://cdn.jsdelivr.net/gh/kalonjemes2220/extensions@main/core/src/main/res/mipmap-xhdpi/ic_launcher.png",
 )
